@@ -97,3 +97,73 @@ html{scroll-behavior:smooth}
 .cf-bar.done{background:#C9A88E}
 .cf-bar.run{background:#9C3F3F;transform-origin:left;animation:cfFill 5s linear forwards}
 .cf-bar.run.paused{animation-play-state:paused}
+
+/* --- cuenta regresiva --- */
+.cd-row{display:flex;flex-wrap:nowrap;justify-content:center;gap:clamp(6px,1.5vw,12px);width:100%}
+.cd-card{width:clamp(64px,20vw,104px);padding:16px 0 12px;background:#FFFDF8;border-radius:999px 999px 18px 18px;box-shadow:0 4px 14px rgba(46,58,44,0.08);text-align:center}
+.cd-num{font-family:'Fraunces',serif;font-size:clamp(30px,7vw,40px);line-height:1;font-variant-numeric:tabular-nums}
+.cd-lbl{margin-top:6px;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#5F6656}
+@media (max-width:380px){.cd-card{padding:12px 0 9px}.cd-lbl{font-size:10px;letter-spacing:0.05em}}
+
+/* --- música --- */
+.music-btn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:80;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;border:1px solid rgba(46,58,44,0.18);background:rgba(255,253,248,0.94);color:#2E3A2C;cursor:pointer;box-shadow:0 8px 24px rgba(46,58,44,0.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .2s ease,background .2s ease,color .2s ease}
+.music-btn:hover{transform:translateY(-2px)}
+.music-btn:focus-visible{outline:2px solid #9C3F3F;outline-offset:3px}
+.music-btn.playing{background:#9C3F3F;border-color:#9C3F3F;color:#FFFDF8}
+.music-btn.hint{animation:musicHint 2.2s ease-in-out 3}
+@keyframes musicHint{0%,100%{box-shadow:0 8px 24px rgba(46,58,44,0.22)}50%{box-shadow:0 0 0 10px rgba(156,63,63,0.16),0 8px 24px rgba(46,58,44,0.22)}}
+.mu-eq{display:none;align-items:flex-end;gap:3px;height:20px}
+.music-btn.playing .mu-eq{display:flex}
+.music-btn.playing .mu-note{display:none}
+.mu-eq span{width:3px;height:12px;border-radius:2px;background:currentColor;animation:muEq .9s ease-in-out infinite}
+.mu-eq span:nth-child(2){animation-delay:.25s}
+.mu-eq span:nth-child(3){animation-delay:.5s}
+@keyframes muEq{0%,100%{height:6px}50%{height:18px}}
+@media (prefers-reduced-motion: reduce){.music-btn,.music-btn.hint{animation:none;transition:none}.mu-eq span{animation:none;height:12px}}
+@media print{.music-btn{display:none}}
+
+/* --- pack de stickers --- */
+.sticker-modal{box-sizing:border-box;padding:30px clamp(18px,4vw,32px) 28px;background:radial-gradient(120% 80% at 50% 0%,#F9E3DD 0%,#FFFDF8 46%)}
+.sp-head{padding-top:4px}
+.sp-kicker{margin:0;font-family:'Caveat',cursive;font-size:28px;color:#9C3F3F}
+.sp-title{margin:2px 0 0;font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:clamp(32px,5vw,42px);line-height:1.05;color:#2E3A2C}
+.sp-sub{margin:8px auto 0;max-width:400px;font-size:15px;line-height:1.5;color:#4A5444}
+.sticker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 4px}
+@media (max-width:520px){.sticker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sticker{display:flex;align-items:center;justify-content:center;padding:6px;border-radius:20px;background:rgba(245,239,228,0.72);border:1px solid rgba(228,211,180,0.55);text-decoration:none;transition:background .2s ease,transform .2s ease}
+.sticker:hover{background:#F5EFE4;transform:translateY(-2px)}
+.sticker:focus-visible{outline:2px solid #9C3F3F;outline-offset:3px}
+.sticker img{display:block;width:100%;height:auto;transform:rotate(var(--rot,0deg));transition:transform .25s ease;animation:stickerPop .75s cubic-bezier(.2,1.35,.4,1) both;animation-delay:calc(120ms + var(--i,0) * 80ms)}
+.sticker:hover img,.sticker:focus-visible img{transform:rotate(0deg) scale(1.06)}
+@keyframes stickerPop{from{opacity:0;transform:translateY(22px) scale(.72) rotate(var(--rot,0deg))}to{opacity:1;transform:translateY(0) scale(1) rotate(var(--rot,0deg))}}
+.sp-help{margin:14px auto 0;max-width:420px;font-size:12.5px;line-height:1.55;color:#5F6656}
+@media (max-width:520px){
+  .sticker-modal{padding:22px 16px 18px}
+  .sp-sub{margin-top:6px;font-size:14px;line-height:1.4}
+  .sticker-grid{gap:8px;margin:14px 0 2px}
+  .sticker{padding:4px;border-radius:16px}
+  .sp-help{margin-top:10px;font-size:11.5px;line-height:1.45}
+}
+@media (prefers-reduced-motion: reduce){.sticker,.sticker img{animation:none;transition:none}}
+
+/* --- instagram --- */
+.ig-sec{padding:clamp(64px,9vw,112px) 20px;background:#F5EFE4}
+.ig-inner{max-width:600px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ig-rose{display:block;width:clamp(46px,6vw,56px);height:auto;margin:0 auto 12px;filter:drop-shadow(0 8px 14px rgba(156,63,63,0.13))}
+.ig-kicker{margin:0;font-size:11.5px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:#8C6E3A}
+.ig-title{margin:10px 0 0;font-family:'Fraunces',serif;font-weight:300;font-size:clamp(38px,5.2vw,56px);line-height:1.06;letter-spacing:-0.005em;color:#2E3A2C}
+.ig-title em{font-style:italic}
+.ig-text{margin:16px auto 0;max-width:460px;font-size:16.5px;line-height:1.72;color:#5A6453}
+.ig-link{display:inline-flex;align-items:center;gap:11px;margin-top:28px;padding:7px 20px 7px 8px;border:1px solid rgba(156,63,63,0.26);border-radius:999px;background:rgba(255,253,248,0.55);color:#9C3F3F;text-decoration:none;font-size:14px;letter-spacing:0.05em;transition:background .25s ease,border-color .25s ease,color .25s ease}
+.ig-link:hover{background:#FFFDF8;border-color:rgba(156,63,63,0.45);color:#7A2E2E}
+.ig-link:focus-visible{outline:2px solid #9C3F3F;outline-offset:4px}
+.ig-logo{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid rgba(156,63,63,0.35);border-radius:50%;color:#9C3F3F;transition:border-color .25s ease}
+.ig-link:hover .ig-logo{border-color:rgba(156,63,63,0.65)}
+.ig-user{font-weight:500}
+.ig-arrow{opacity:0.75;transition:transform .25s ease,opacity .25s ease}
+.ig-link:hover .ig-arrow{transform:translateX(2px);opacity:1}
+@media (max-width:420px){
+  .ig-text{font-size:16px}
+  .ig-link{font-size:13.5px}
+}
+@media (prefers-reduced-motion: reduce){.ig-link,.ig-logo,.ig-arrow,.ig-rose{transition:none}}

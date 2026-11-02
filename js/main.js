@@ -12,21 +12,31 @@
     dias: document.querySelector('[data-cd="dias"]'),
     horas: document.querySelector('[data-cd="horas"]'),
     min: document.querySelector('[data-cd="min"]'),
+    seg: document.querySelector('[data-cd="seg"]'),
     frase: document.querySelector('[data-cd="frase"]')
   };
   function pad(n) { return String(n).padStart(2, '0'); }
   function tick() {
-    var diff = Math.max(0, WEDDING.getTime() - Date.now());
-    var dias = Math.floor(diff / 86400000);
-    var horas = Math.floor((diff % 86400000) / 3600000);
-    var min = Math.floor((diff % 3600000) / 60000);
+    var diff = WEDDING.getTime() - Date.now();
+    var done = diff <= 0;
+    var restante = Math.max(0, diff);
+    var dias = Math.floor(restante / 86400000);
+    var horas = Math.floor((restante % 86400000) / 3600000);
+    var min = Math.floor((restante % 3600000) / 60000);
+    var seg = Math.floor((restante % 60000) / 1000);
     if (cd.dias) cd.dias.textContent = String(dias);
     if (cd.horas) cd.horas.textContent = pad(horas);
     if (cd.min) cd.min.textContent = pad(min);
-    if (cd.frase) cd.frase.textContent = diff === 0 ? '¡hoy es el día!' : (dias < 30 ? 'ya casi, ¡preparate!' : 'y contando…');
+    if (cd.seg) cd.seg.textContent = pad(seg);
+    if (cd.frase) {
+      cd.frase.textContent = done
+        ? '¡ya nos casamos!'
+        : (dias < 1 ? '¡falta nada!'
+          : (dias < 30 ? 'ya casi, ¡preparate!' : 'y contando…'));
+    }
   }
   tick();
-  setInterval(tick, 30000);
+  setInterval(tick, 1000);
 
   /* ---------- Rosa que se abre al entrar en cada sección ---------- */
   var sections = document.querySelectorAll('.sec');
@@ -92,7 +102,7 @@
     if (label) label.setAttribute('aria-label', n + ' de 5 rosas encontradas');
     if (msg) {
       msg.textContent = n === 5
-        ? '¡Encontraste las 5 rosas! Desbloqueaste una sorpresa.'
+        ? '¡Encontraste las 5 rosas! Desbloqueaste el pack de stickers.'
         : (n === 0 ? 'Hay 5 rosas escondidas en la web. Tocalas para que florezcan.' : 'Llevás ' + n + ' de 5 rosas. ¡Seguí buscando!');
     }
     if (openBtn) openBtn.hidden = n !== 5;
@@ -118,6 +128,8 @@
     lastFocus = document.activeElement;
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
+    var card = modal.querySelector('.surprise-card');
+    if (card) card.scrollTop = 0;
     var c = modal.querySelector('[data-close-surprise]');
     if (c) c.focus();
   }
@@ -130,7 +142,24 @@
   if (openBtn) openBtn.addEventListener('click', openSurprise);
   document.querySelectorAll('[data-close-surprise]').forEach(function (b) { b.addEventListener('click', closeSurprise); });
   if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeSurprise(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal && !modal.hidden) closeSurprise(); });
+  document.addEventListener('keydown', function (e) {
+    if (!modal || modal.hidden) return;
+    if (e.key === 'Escape') { closeSurprise(); return; }
+    // mantener el foco dentro del modal mientras está abierto
+    if (e.key === 'Tab') {
+      var focusables = modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
 
   /* ---------- Carrusel de fotos (coverflow) ---------- */
   var region = document.querySelector('[data-carousel]');
@@ -199,5 +228,78 @@
 
     render();
     restart();
+  }
+
+  /* ---------- Música ---------- */
+  var audio = document.querySelector('[data-audio]');
+  var musicBtn = document.querySelector('[data-music]');
+  if (audio && musicBtn) {
+    var VOLUME = 0.38;
+    var fadeTimer = null;
+    var wantPlay = false;
+
+    function setPlaying(on) {
+      musicBtn.classList.toggle('playing', on);
+      musicBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var label = on ? 'Pausar música' : 'Poner música';
+      musicBtn.setAttribute('aria-label', label);
+      musicBtn.title = label;
+    }
+
+    function fadeTo(target, after) {
+      clearInterval(fadeTimer);
+      var start = audio.volume;
+      var steps = 18;
+      var i = 0;
+      fadeTimer = setInterval(function () {
+        i++;
+        try { audio.volume = start + (target - start) * (i / steps); } catch (e) {}
+        if (i >= steps) {
+          clearInterval(fadeTimer);
+          try { audio.volume = target; } catch (e) {}
+          if (after) after();
+        }
+      }, 45);
+    }
+
+    musicBtn.addEventListener('click', function () {
+      musicBtn.classList.remove('hint');
+      if (!wantPlay) {
+        wantPlay = true;
+        try { audio.volume = 0; } catch (e) {}
+        var p = audio.play();
+        if (p && p.then) {
+          p.then(function () {
+            setPlaying(true);
+            fadeTo(VOLUME);
+          }, function () {
+            wantPlay = false;
+            setPlaying(false);
+          });
+        } else {
+          setPlaying(true);
+          fadeTo(VOLUME);
+        }
+      } else {
+        wantPlay = false;
+        setPlaying(false);
+        fadeTo(0, function () { audio.pause(); });
+      }
+    });
+
+    // si el audio se pausa o reanuda desde los controles del sistema
+    audio.addEventListener('pause', function () {
+      if (wantPlay) { wantPlay = false; setPlaying(false); }
+    });
+    audio.addEventListener('play', function () {
+      if (!wantPlay) {
+        wantPlay = true;
+        setPlaying(true);
+        try { audio.volume = VOLUME; } catch (e) {}
+      }
+    });
+
+    // si el archivo no está o el navegador no puede reproducirlo, no mostramos el botón
+    audio.addEventListener('error', function () { musicBtn.hidden = true; });
   }
 })();
