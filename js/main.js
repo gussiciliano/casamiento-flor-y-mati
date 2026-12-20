@@ -29,10 +29,19 @@
     if (cd.min) cd.min.textContent = pad(min);
     if (cd.seg) cd.seg.textContent = pad(seg);
     if (cd.frase) {
-      cd.frase.textContent = done
-        ? '¡ya nos casamos!'
-        : (dias < 1 ? '¡falta nada!'
-          : (dias < 30 ? 'ya casi, ¡preparate!' : 'y contando…'));
+      var frase;
+      if (done || (dias === 0 && horas === 0 && min === 0)) {
+        frase = '¡Llegó nuestro casamiento!';
+      } else if (dias === 0 && horas === 0) {
+        frase = '¡Faltan solo minutos!';
+      } else if (dias === 0) {
+        frase = '¡Hoy es el gran día! Faltan solo horas.';
+      } else if (dias < 30) {
+        frase = 'ya casi, ¡preparate!';
+      } else {
+        frase = 'y contando…';
+      }
+      cd.frase.textContent = frase;
     }
   }
   tick();
@@ -102,7 +111,7 @@
     if (label) label.setAttribute('aria-label', n + ' de 5 rosas encontradas');
     if (msg) {
       msg.textContent = n === 5
-        ? '¡Encontraste las 5 rosas! Desbloqueaste el pack de stickers.'
+        ? '¡Encontraste las 5 rosas! Ahora podés ver nuestra sorpresa.'
         : (n === 0 ? 'Hay 5 rosas escondidas en la web. Tocalas para que florezcan.' : 'Llevás ' + n + ' de 5 rosas. ¡Seguí buscando!');
     }
     if (openBtn) openBtn.hidden = n !== 5;
@@ -130,11 +139,19 @@
     document.body.style.overflow = 'hidden';
     var card = modal.querySelector('.surprise-card');
     if (card) card.scrollTop = 0;
+    var video = modal.querySelector('[data-surprise-video]');
+    if (video) {
+      video.currentTime = 0;
+      var playPromise = video.play();
+      if (playPromise && playPromise.catch) playPromise.catch(function () {});
+    }
     var c = modal.querySelector('[data-close-surprise]');
     if (c) c.focus();
   }
   function closeSurprise() {
     if (!modal) return;
+    var video = modal.querySelector('[data-surprise-video]');
+    if (video) video.pause();
     modal.hidden = true;
     document.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -262,30 +279,53 @@
       }, 45);
     }
 
+    function removeAutoplayFallback() {
+      document.removeEventListener('pointerdown', retryAutoplay);
+      document.removeEventListener('keydown', retryAutoplay);
+    }
+
+    function retryAutoplay(event) {
+      if (event.target === musicBtn || musicBtn.contains(event.target)) return;
+      removeAutoplayFallback();
+      startMusic();
+    }
+
+    function startMusic() {
+      wantPlay = true;
+      try { audio.volume = 0; } catch (e) {}
+      var p = audio.play();
+      if (p && p.then) {
+        p.then(function () {
+          musicBtn.classList.remove('hint');
+          setPlaying(true);
+          fadeTo(VOLUME);
+        }, function () {
+          wantPlay = false;
+          setPlaying(false);
+          musicBtn.classList.add('hint');
+          document.addEventListener('pointerdown', retryAutoplay);
+          document.addEventListener('keydown', retryAutoplay);
+        });
+      } else {
+        musicBtn.classList.remove('hint');
+        setPlaying(true);
+        fadeTo(VOLUME);
+      }
+    }
+
     musicBtn.addEventListener('click', function () {
       musicBtn.classList.remove('hint');
       if (!wantPlay) {
-        wantPlay = true;
-        try { audio.volume = 0; } catch (e) {}
-        var p = audio.play();
-        if (p && p.then) {
-          p.then(function () {
-            setPlaying(true);
-            fadeTo(VOLUME);
-          }, function () {
-            wantPlay = false;
-            setPlaying(false);
-          });
-        } else {
-          setPlaying(true);
-          fadeTo(VOLUME);
-        }
+        removeAutoplayFallback();
+        startMusic();
       } else {
         wantPlay = false;
         setPlaying(false);
         fadeTo(0, function () { audio.pause(); });
       }
     });
+
+    startMusic();
 
     // si el audio se pausa o reanuda desde los controles del sistema
     audio.addEventListener('pause', function () {
