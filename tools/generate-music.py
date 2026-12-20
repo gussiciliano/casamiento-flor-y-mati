@@ -8,7 +8,7 @@ un WAV que después se convierte a .m4a con afconvert.
 
 Uso:
     python3 tools/generate-music.py
-    afconvert -f m4af -d aac -b 96000 audio/_tmp.wav audio/nuestra-cancion.m4a
+    afconvert -f m4af -d aac -b 96000 audio/_tmp.wav audio/nuestra-cancion.mp3
 """
 import math
 import os

@@ -26,11 +26,11 @@ La sección **“Nuestro Instagram”**, debajo del dress code, lleva a [@matias
 
 La cuenta regresiva es automática: se calcula en el navegador con la fecha de `WEDDING` (arriba de todo en `js/main.js`) y se actualiza cada segundo. No hay que tocar nada más. Cuando llega la fecha, queda en cero y el texto cambia a “¡ya nos casamos!”.
 
-La web intenta iniciar la música automáticamente al entrar. Algunos navegadores bloquean la reproducción automática con sonido; en ese caso, la música vuelve a intentar arrancar con la primera interacción en la página, y también se puede controlar con el botón redondo de la nota abajo a la derecha. La pista incluida, `audio/nuestra-cancion.m4a`, es instrumental y original, generada con `tools/generate-music.py`, así que no tiene derechos de autor.
+La web intenta iniciar la música automáticamente al entrar. Algunos navegadores bloquean la reproducción automática con sonido; en ese caso, la música vuelve a intentar arrancar con la primera interacción en la página, y también se puede controlar con el botón redondo de la nota abajo a la derecha. La pista incluida, `audio/nuestra-cancion.mp3`, es instrumental y original, generada con `tools/generate-music.py`, así que no tiene derechos de autor.
 
 Para usar otra canción:
 
-1. Guardala como `audio/nuestra-cancion.m4a` (reemplazando la actual). Si la tenés en MP3, descomentá la línea del `<source>` MP3 que está en `index.html` y guardala como `audio/nuestra-cancion.mp3`.
+1. Guardala como `audio/nuestra-cancion.mp3` (reemplazando la actual). Si la tenés en MP3, descomentá la línea del `<source>` MP3 que está en `index.html` y guardala como `audio/nuestra-cancion.mp3`.
 2. Si querés que suene más fuerte o más suave, cambiá `VOLUME` en `js/main.js` (0.38 por defecto).
 
 ## Publicar en GitHub Pages

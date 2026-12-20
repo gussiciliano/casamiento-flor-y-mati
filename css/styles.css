@@ -1,4 +1,5 @@
-body{margin:0;background:#F5EFE4}
+:root{--oliva-claro:#F8F9F2;--oliva-medio:#E9EEDC;--oliva-intenso:#D9E3C5}
+body{margin:0;background:var(--oliva-claro)}
 a{color:#9C3F3F}a:hover{color:#7A2E2E}
 input,textarea{font:inherit}
 .sec .bloom{transition:transform 1.2s cubic-bezier(.2,.8,.25,1.15),opacity .7s ease}
@@ -147,8 +148,10 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){.sticker,.sticker img{animation:none;transition:none}}
 
 /* --- instagram --- */
-.ig-sec{padding:clamp(64px,9vw,112px) 20px;background:#F5EFE4}
-.ig-inner{max-width:600px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ig-sec{padding:clamp(64px,9vw,112px) 20px;background:var(--oliva-claro)}
+.ig-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:clamp(32px,6vw,80px)}
+.ig-content{flex:1;max-width:500px;text-align:center}
+.ig-photo{display:block;width:100%;max-width:320px;height:auto;border-radius:200px 200px 20px 20px;box-shadow:0 14px 36px rgba(46,58,44,0.16)}
 .ig-rose{display:block;width:clamp(46px,6vw,56px);height:auto;margin:0 auto 12px;filter:drop-shadow(0 8px 14px rgba(156,63,63,0.13))}
 .ig-kicker{margin:0;font-size:11.5px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:#8C6E3A}
 .ig-title{margin:10px 0 0;font-family:'Fraunces',serif;font-weight:300;font-size:clamp(38px,5.2vw,56px);line-height:1.06;letter-spacing:-0.005em;color:#2E3A2C}
@@ -162,6 +165,10 @@ html{scroll-behavior:smooth}
 .ig-user{font-weight:500}
 .ig-arrow{opacity:0.75;transition:transform .25s ease,opacity .25s ease}
 .ig-link:hover .ig-arrow{transform:translateX(2px);opacity:1}
+@media (max-width:700px){
+  .ig-inner{flex-direction:column}
+  .ig-photo{max-width:280px}
+}
 @media (max-width:420px){
   .ig-text{font-size:16px}
   .ig-link{font-size:13.5px}
