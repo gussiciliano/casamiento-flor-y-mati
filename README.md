@@ -45,8 +45,7 @@ Para usar otra canción:
 Buscá los textos entre corchetes en `index.html`:
 
 - `[Nombre del salón]`, `[Dirección]`, `[Localidad, provincia]`
-- `[hora]` de cada momento del timeline
-- Datos bancarios: `[Banco]`, `[alias.en.pesos]`, `[CBU]`, `[Nombre del titular]` (cambialos en el texto **y** en el atributo `data-copy` de cada botón)
 - Los links `href="#"` de “Cómo llegar”, “Agendar la fecha” y “Ver en el mapa”
 
 Para cambiar la fecha u hora del casamiento, editá `WEDDING` al principio de `js/main.js` y los textos de fecha en `index.html`.
+Para cambiar los datos de regalos, actualizá el banco y los textos del alias y titular en `index.html`; actualizá también el atributo `data-copy` de cada botón.

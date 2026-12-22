@@ -147,6 +147,13 @@ html{scroll-behavior:smooth}
 }
 @media (prefers-reduced-motion: reduce){.sticker,.sticker img{animation:none;transition:none}}
 
+/* --- civil --- */
+.civil-sec{position:relative;display:flex;align-items:center;justify-content:center;min-height:clamp(480px,65vw,680px);box-sizing:border-box;padding:64px 20px;background-color:#282828;background-image:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.62)),url(../images/civil.jpeg);background-position:center;background-size:cover;background-repeat:no-repeat;text-align:center;color:#fff}
+.civil-content{position:relative;max-width:560px;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.civil-content p{margin:14px 0 0;font-size:clamp(17px,2.4vw,20px);line-height:1.55}
+.civil-content .civil-kicker{margin:0;font-family:'Caveat',cursive;font-size:30px}
+.civil-content h2{margin:8px 0 0;font-family:'Fraunces',serif;font-weight:300;font-size:clamp(44px,6vw,68px)}
+
 /* --- instagram --- */
 .ig-sec{padding:clamp(64px,9vw,112px) 20px;background:var(--oliva-claro)}
 .ig-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:clamp(32px,6vw,80px)}
